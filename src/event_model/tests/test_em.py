@@ -3,6 +3,7 @@ import pickle
 
 import numpy
 import pytest
+from jsonschema.exceptions import ValidationError
 
 import event_model
 from event_model.documents.stream_datum import StreamRange
@@ -42,6 +43,42 @@ def test_schema_validators():
         assert name in event_model.schema_validators
 
     assert len(event_model.schema_validators) == len(event_model.schemas)
+
+
+def test_plan_information() -> None:
+    positions = [1, 2.5, {"label": None, "enabled": True}]
+    plan = event_model.PlanInformation(
+        plan_name="scan",
+        plan_type="generator",
+        plan_args={"motor": "x", "positions": positions},
+        plan_kwargs={"num": 3},
+    )
+    start = event_model.compose_run(metadata=plan).start_doc
+    assert start["plan_name"] == plan["plan_name"]
+    assert start["plan_type"] == plan["plan_type"]
+    assert start["plan_args"] == plan["plan_args"]
+    assert start["plan_kwargs"] == plan["plan_kwargs"]
+
+
+def test_partial_plan_information() -> None:
+    plan = event_model.PlanInformation(plan_name="scan")
+    start = event_model.compose_run(metadata=plan).start_doc
+    assert start["plan_name"] == "scan"
+    assert "plan_kwargs" not in start
+
+
+@pytest.mark.parametrize(
+    "metadata",
+    [
+        {"plan_name": 1},
+        {"plan_type": None},
+        {"plan_args": []},
+        {"plan_kwargs": []},
+    ],
+)
+def test_invalid_plan_information(metadata):
+    with pytest.raises(ValidationError):
+        event_model.compose_run(metadata=metadata)
 
 
 def test_compose_run():

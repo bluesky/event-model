@@ -2,6 +2,11 @@
     "title": "run_start",
     "description": "Document created at the start of run. Provides a seach target and\nlater documents link to it",
     "type": "object",
+    "allOf": [
+        {
+            "$ref": "#/$defs/PlanInformation"
+        }
+    ],
     "$defs": {
         "CalculatedEventProjection": {
             "title": "calculated_event_projection",
@@ -183,6 +188,37 @@
                 "type"
             ]
         },
+        "PlanInformation": {
+            "title": "plan_information",
+            "description": "Metadata about the plan that opened the run.",
+            "type": "object",
+            "properties": {
+                "plan_args": {
+                    "title": "plan_args",
+                    "description": "Positional plan arguments by name",
+                    "type": "object",
+                    "additionalProperties": true
+                },
+                "plan_kwargs": {
+                    "title": "plan_kwargs",
+                    "description": "Keyword plan arguments by name",
+                    "type": "object",
+                    "additionalProperties": true
+                },
+                "plan_name": {
+                    "title": "plan_name",
+                    "description": "Name of the plan that opened the run",
+                    "type": "string",
+                    "default": ""
+                },
+                "plan_type": {
+                    "title": "plan_type",
+                    "description": "Type name of the original plan object",
+                    "type": "string",
+                    "default": ""
+                }
+            }
+        },
         "Projections": {
             "title": "projections",
             "description": "Describe how to interperet this run as the given projection",
@@ -352,5 +388,5 @@
             "$ref": "#/$defs/DataType"
         }
     },
-    "additionalProperties": false
+    "unevaluatedProperties": false
 }

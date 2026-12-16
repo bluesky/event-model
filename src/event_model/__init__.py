@@ -11,7 +11,7 @@ import uuid
 import warnings
 import weakref
 from collections import defaultdict, deque
-from collections.abc import Callable, Generator, Iterable, Iterator
+from collections.abc import Callable, Generator, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from typing import (
     Any,
@@ -45,6 +45,7 @@ from .documents.run_start import (
     ConfigurationProjection,
     Hints,
     LinkedEventProjection,
+    PlanInformation,
     Projections,
     RunStart,
     StaticProjection,
@@ -73,6 +74,7 @@ __all__ = [
     "Calculation",
     "Hints",
     "LinkedEventProjection",
+    "PlanInformation",
     "StaticProjection",
     "CalculatedEventProjection",
     "ConfigurationProjection",
@@ -2544,7 +2546,7 @@ def compose_run(
     *,
     uid: str | None = None,
     time: float | None = None,
-    metadata: dict | None = None,
+    metadata: Mapping[str, Any] | None = None,
     validate: bool = True,
     event_counters: dict[str, int] | None = None,
 ) -> ComposeRunBundle:
@@ -2559,8 +2561,8 @@ def compose_run(
     time : float, optional
         UNIX epoch time of start of this run. If None is given, the current
         time will be used.
-    metadata : dict, optional
-        Additional metadata include the document
+    metadata : mapping, optional
+        Additional metadata to include in the document, such as PlanInformation.
     validate : boolean, optional
         Validate this document conforms to the schema.
     event_counters : dict, optional

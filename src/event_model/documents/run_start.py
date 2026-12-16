@@ -63,6 +63,29 @@ class LinkedEventProjection(TypedDict):
     """
 
 
+class PlanInformation(TypedDict):
+    """
+    Metadata about the plan that opened the run.
+    """
+
+    plan_args: NotRequired[dict[str, Any]]
+    """
+    Positional plan arguments by name
+    """
+    plan_kwargs: NotRequired[dict[str, Any]]
+    """
+    Keyword plan arguments by name
+    """
+    plan_name: NotRequired[str]
+    """
+    Name of the plan that opened the run
+    """
+    plan_type: NotRequired[str]
+    """
+    Type name of the original plan object
+    """
+
+
 class StaticProjection(TypedDict):
     type: Literal["static"]
     """
@@ -117,7 +140,7 @@ class Projections(TypedDict):
     """
 
 
-class RunStart(TypedDict):
+class RunStart(PlanInformation):
     """
     Document created at the start of run. Provides a seach target and
     later documents link to it

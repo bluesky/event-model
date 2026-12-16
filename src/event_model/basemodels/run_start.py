@@ -183,7 +183,26 @@ class Projections(BaseModel):
     ]
 
 
-class RunStart(BaseModel):
+class PlanInformation(BaseModel):
+    """Metadata about the plan that opened the run."""
+
+    plan_args: Annotated[
+        dict[str, Any],
+        Field(description="Positional plan arguments by name", default_factory=dict),
+    ]
+    plan_kwargs: Annotated[
+        dict[str, Any],
+        Field(description="Keyword plan arguments by name", default_factory=dict),
+    ]
+    plan_name: Annotated[
+        str, Field(description="Name of the plan that opened the run", default="")
+    ]
+    plan_type: Annotated[
+        str, Field(description="Type name of the original plan object", default="")
+    ]
+
+
+class RunStart(PlanInformation):
     """
     Document created at the start of run. Provides a seach target and
     later documents link to it
