@@ -1,3 +1,5 @@
+from collections.abc import Callable
+from pathlib import Path
 from typing import get_args
 
 import pytest
@@ -285,7 +287,9 @@ def route_by_match_guard(named_document: NamedDocument, seen: dict) -> None:
     ],
     ids=["if_else", "match_case", "match_sequence", "match_guard"],
 )
-def test_callback_routes_named_documents(route, tmp_path):
+def test_callback_routes_named_documents(
+    route: Callable[[NamedDocument, dict], None], tmp_path: Path
+) -> None:
     """Every way of discriminating on the wrapped name routes every document."""
     seen: dict = {}
 
@@ -296,7 +300,7 @@ def test_callback_routes_named_documents(route, tmp_path):
     assert_every_document_was_routed(seen, composed)
 
 
-def test_document_router_emits_named_documents(tmp_path):
+def test_document_router_emits_named_documents(tmp_path: Path) -> None:
     """An unchanged two-argument callback still receives each document by name.
 
     The router emits a name and a document as two arguments, so a caller pairs

@@ -11,7 +11,7 @@ import uuid
 import warnings
 import weakref
 from collections import defaultdict, deque
-from collections.abc import Callable, Generator, Iterable, Iterator
+from collections.abc import Callable, Generator, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from typing import (
     Any,
@@ -45,6 +45,7 @@ from .documents.run_start import (
     ConfigurationProjection,
     Hints,
     LinkedEventProjection,
+    PlanInformation,
     Projections,
     RunStart,
     StaticProjection,
@@ -73,6 +74,7 @@ __all__ = [
     "Calculation",
     "Hints",
     "LinkedEventProjection",
+    "PlanInformation",
     "StaticProjection",
     "CalculatedEventProjection",
     "ConfigurationProjection",
@@ -2544,7 +2546,7 @@ def compose_run(
     *,
     uid: str | None = None,
     time: float | None = None,
-    metadata: dict | None = None,
+    metadata: Mapping[str, Any] | None = None,
     validate: bool = True,
     event_counters: dict[str, int] | None = None,
 ) -> ComposeRunBundle:
@@ -2559,8 +2561,8 @@ def compose_run(
     time : float, optional
         UNIX epoch time of start of this run. If None is given, the current
         time will be used.
-    metadata : dict, optional
-        Additional metadata include the document
+    metadata : mapping, optional
+        Additional metadata to include in the document, such as PlanInformation.
     validate : boolean, optional
         Validate this document conforms to the schema.
     event_counters : dict, optional
@@ -2663,26 +2665,21 @@ def unpack_event_page(event_page: EventPage) -> Generator:
     event : Event
     """
     descriptor = event_page["descriptor"]
-    data_list = _transpose_dict_of_lists(event_page["data"])
-    timestamps_list = _transpose_dict_of_lists(event_page["timestamps"])
-    filled_list = _transpose_dict_of_lists(event_page.get("filled", {}))
-    for uid, time, seq_num, data, timestamps, filled in itertools.zip_longest(
-        event_page["uid"],
-        event_page["time"],
-        event_page["seq_num"],
-        data_list,
-        timestamps_list,
-        filled_list,
-        fillvalue={},
+    # Empty mappings have no columns to transpose, but still need a row per event.
+    data = iter(_transpose_dict_of_lists(event_page["data"]))
+    timestamps = iter(_transpose_dict_of_lists(event_page["timestamps"]))
+    filled = iter(_transpose_dict_of_lists(event_page.get("filled", {})))
+    for uid, time, seq_num in zip(
+        event_page["uid"], event_page["time"], event_page["seq_num"], strict=True
     ):
         yield Event(
             descriptor=descriptor,
             uid=uid,
             time=time,
             seq_num=seq_num,
-            data=data,
-            timestamps=timestamps,
-            filled=filled,
+            data=next(data, {}),
+            timestamps=next(timestamps, {}),
+            filled=next(filled, {}),
         )
 
 
