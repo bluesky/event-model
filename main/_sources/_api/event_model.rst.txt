@@ -28,6 +28,7 @@
         
         
         
+        
 
 .. automodule:: event_model
     :members:
@@ -60,6 +61,7 @@
         Calculation
         Hints
         LinkedEventProjection
+        PlanInformation
         StaticProjection
         CalculatedEventProjection
         ConfigurationProjection
