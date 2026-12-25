@@ -55,7 +55,7 @@ class Calculation(BaseModel):
     ]
     kwargs: Annotated[
         dict[str, Any],
-        Field(description="kwargs for calcalation callable", default={}),
+        Field(description="kwargs for calculation callable", default={}),
     ]
 
 
@@ -85,7 +85,7 @@ class ConfigurationProjection(BaseModel):
 class LinkedEventProjection(BaseModel):
     location: Annotated[
         Literal["event"],
-        Field(description="Projection comes and event"),
+        Field(description="Projection comes from event"),
     ]
 
     type: Annotated[
@@ -103,7 +103,7 @@ class LinkedEventProjection(BaseModel):
 class CalculatedEventProjection(BaseModel):
     location: Annotated[
         Literal["event"],
-        Field(description="Projection comes and event"),
+        Field(description="Projection comes from event"),
     ]
 
     type: Annotated[
@@ -135,7 +135,7 @@ class StaticProjection(BaseModel):
         ),
     ]
     value: Annotated[
-        Any, Field(description="value explicitely defined in the static projection")
+        Any, Field(description="value explicitly defined in the static projection")
     ]
 
 
@@ -158,7 +158,7 @@ RUN_START_EXTRA_SCHEMA: JsonDict = {
 
 
 class Projections(BaseModel):
-    """Describe how to interperet this run as the given projection"""
+    """Describe how to interpret this run as the given projection"""
 
     configuration: Annotated[
         dict[str, Any], Field(description="Static information about projection")
@@ -204,7 +204,7 @@ class PlanInformation(BaseModel):
 
 class RunStart(PlanInformation):
     """
-    Document created at the start of run. Provides a seach target and
+    Document created at the start of run. Provides a search target and
     later documents link to it
     """
 

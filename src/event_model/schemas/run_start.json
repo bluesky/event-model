@@ -1,6 +1,6 @@
 {
     "title": "run_start",
-    "description": "Document created at the start of run. Provides a seach target and\nlater documents link to it",
+    "description": "Document created at the start of run. Provides a search target and\nlater documents link to it",
     "type": "object",
     "allOf": [
         {
@@ -23,7 +23,7 @@
                 },
                 "location": {
                     "title": "location",
-                    "description": "Projection comes and event",
+                    "description": "Projection comes from event",
                     "type": "string",
                     "const": "event"
                 },
@@ -63,7 +63,7 @@
                 },
                 "kwargs": {
                     "title": "kwargs",
-                    "description": "kwargs for calcalation callable",
+                    "description": "kwargs for calculation callable",
                     "type": "object",
                     "additionalProperties": true,
                     "default": {}
@@ -166,7 +166,7 @@
                 },
                 "location": {
                     "title": "location",
-                    "description": "Projection comes and event",
+                    "description": "Projection comes from event",
                     "type": "string",
                     "const": "event"
                 },
@@ -221,7 +221,7 @@
         },
         "Projections": {
             "title": "projections",
-            "description": "Describe how to interperet this run as the given projection",
+            "description": "Describe how to interpret this run as the given projection",
             "type": "object",
             "properties": {
                 "configuration": {
@@ -281,7 +281,7 @@
                 },
                 "value": {
                     "title": "value",
-                    "description": "value explicitely defined in the static projection"
+                    "description": "value explicitly defined in the static projection"
                 }
             },
             "required": [

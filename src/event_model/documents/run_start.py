@@ -28,7 +28,7 @@ class Calculation(TypedDict):
     """
     kwargs: NotRequired[dict[str, Any]]
     """
-    kwargs for calcalation callable
+    kwargs for calculation callable
     """
 
 
@@ -54,7 +54,7 @@ class LinkedEventProjection(TypedDict):
     field: str
     location: Literal["event"]
     """
-    Projection comes and event
+    Projection comes from event
     """
     stream: str
     type: Literal["linked"]
@@ -93,7 +93,7 @@ class StaticProjection(TypedDict):
     """
     value: Any
     """
-    value explicitely defined in the static projection
+    value explicitly defined in the static projection
     """
 
 
@@ -105,7 +105,7 @@ class CalculatedEventProjection(TypedDict):
     field: str
     location: Literal["event"]
     """
-    Projection comes and event
+    Projection comes from event
     """
     stream: str
     type: Literal["calculated"]
@@ -116,7 +116,7 @@ class CalculatedEventProjection(TypedDict):
 
 class Projections(TypedDict):
     """
-    Describe how to interperet this run as the given projection
+    Describe how to interpret this run as the given projection
     """
 
     configuration: dict[str, Any]
@@ -142,7 +142,7 @@ class Projections(TypedDict):
 
 class RunStart(PlanInformation):
     """
-    Document created at the start of run. Provides a seach target and
+    Document created at the start of run. Provides a search target and
     later documents link to it
     """
 
