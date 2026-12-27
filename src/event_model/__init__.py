@@ -2243,6 +2243,21 @@ class ComposeEventPage:
         if validate:
             schema_validators[DocumentNames.event_page].validate(doc)
 
+            if data_length is not None and data_length != N:
+                raise EventModelValidationError(
+                    f"Expected {data_length} entries in seq_num, got {N}"
+                )
+            for field, values in (("uid", uid), ("time", time)):
+                if len(values) != N:
+                    raise EventModelValidationError(
+                        f"Expected {N} entries in {field}, got {len(values)}"
+                    )
+            for key, flags in filled.items():
+                if len(flags) != N:
+                    raise EventModelValidationError(
+                        f"Expected {N} entries in filled[{key!r}], got {len(flags)}"
+                    )
+
             if not (
                 set(
                     keys_without_stream_keys(

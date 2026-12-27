@@ -135,6 +135,39 @@ def test_compose_run():
     assert stop_doc["num_events"]["primary"] == 3
 
 
+@pytest.mark.parametrize(
+    "field, overrides",
+    [
+        ("seq_num", {"seq_num": [1]}),
+        ("seq_num", {"seq_num": [1, 2, 3]}),
+        ("uid", {"uid": ["first"]}),
+        ("time", {"time": [1.0]}),
+        ("filled", {"filled": {"x": [False]}}),
+    ],
+)
+def test_compose_event_page_rejects_misaligned_rows(field, overrides):
+    stream = event_model.compose_run().compose_descriptor(
+        name="primary",
+        data_keys={"x": {"source": "sim", "dtype": "number", "shape": []}},
+    )
+    data = {"x": [10, 20]}
+    timestamps = {"x": [1.0, 2.0]}
+    with pytest.raises(event_model.EventModelValidationError, match=field):
+        stream.compose_event_page(data=data, timestamps=timestamps, **overrides)
+
+    # A rejected page must not consume sequence numbers.
+    page = stream.compose_event_page(data=data, timestamps=timestamps)
+    assert page["seq_num"] == [1, 2]
+    events = list(event_model.unpack_event_page(page))
+    assert [event["data"]["x"] for event in events] == data["x"]
+
+
+def test_compose_event_page_without_inline_data():
+    stream = event_model.compose_run().compose_descriptor(name="primary", data_keys={})
+    page = stream.compose_event_page(data={}, timestamps={}, seq_num=[1, 2])
+    assert [event["seq_num"] for event in event_model.unpack_event_page(page)] == [1, 2]
+
+
 def test_compose_stream_resource(tmp_path):
     """
     Following the example of test_compose_run, focus only on the stream resource and
